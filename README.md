@@ -4,7 +4,7 @@
 
 API REST pour la gestion des catégories, des produits, des clients et des commandes.
 
-**Réalisé par : Ilham Ayouchi**
+
 
 ## Technologies
 
@@ -40,11 +40,3 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-## Tests
-
-- [Collection Postman](postman/Ecommerce-API.postman_collection.json)
-- [Diagramme UML](docs/ecommerce.puml)
-
-## Screenshots
-
-Les captures de l'API restent à réaliser : Composer bloque actuellement Laravel 10 lors de l'installation pour des raisons de sécurité. [Voir le résultat de l'exécution](https://github.com/ilhamayouchi/Tp9Backend/actions/runs/51644448916).
