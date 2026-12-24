@@ -1,0 +1,50 @@
+name: LAB 9 - Tests et captures
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, curl, dom, fileinfo
+          tools: composer:v2
+          coverage: none
+      - name: Installer les dependances
+        run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Tests PHPUnit
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+      - name: Capturer les reponses HTTP reelles
+        shell: bash
+        run: |
+          export DB_CONNECTION=sqlite
+          export DB_DATABASE="$RUNNER_TEMP/ecommerce.sqlite"
+          touch "$DB_DATABASE"
+          php artisan migrate --seed --force
+          php artisan serve --host=127.0.0.1 --port=8000 > "$RUNNER_TEMP/laravel.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do
+            if curl --silent --fail http://127.0.0.1:8000/up >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8000/up
+          python3 scripts/capture_api.py --confirm-demo --output screenshots
+      - name: Archiver les captures
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab9-captures-reelles
+          path: screenshots/
+          if-no-files-found: error
