@@ -1,0 +1,84 @@
+{
+  "method": "POST",
+  "url": "http://127.0.0.1:18769/api/orders",
+  "status": 201,
+  "request": {
+    "client_id": 4,
+    "items": [
+      {
+        "product_id": 17,
+        "quantity": 2
+      },
+      {
+        "product_id": 18,
+        "quantity": 3
+      }
+    ]
+  },
+  "response": {
+    "data": {
+      "id": 3,
+      "client_id": 4,
+      "client": {
+        "id": 4,
+        "first_name": "Client",
+        "last_name": "Demo",
+        "email": "capture-f1ddea73@example.test",
+        "phone": null,
+        "address": null,
+        "created_at": "2026-12-25T08:57:23+00:00"
+      },
+      "total_amount": "24.90",
+      "status": "pending",
+      "items": [
+        {
+          "id": 5,
+          "product_id": 17,
+          "quantity": 2,
+          "unit_price": "12.30",
+          "subtotal": "24.60",
+          "product": {
+            "id": 17,
+            "category_id": 4,
+            "name": "CAPTURE-f1ddea73 A",
+            "price": "12.30",
+            "stock": 8,
+            "description": "Produit fictif",
+            "category": {
+              "id": 4,
+              "name": "CAPTURE-f1ddea73",
+              "description": null,
+              "created_at": "2026-12-25T08:57:22+00:00"
+            },
+            "created_at": "2026-12-25T08:57:22+00:00"
+          }
+        },
+        {
+          "id": 6,
+          "product_id": 18,
+          "quantity": 3,
+          "unit_price": "0.10",
+          "subtotal": "0.30",
+          "product": {
+            "id": 18,
+            "category_id": 4,
+            "name": "CAPTURE-f1ddea73 B",
+            "price": "0.10",
+            "stock": 1,
+            "description": null,
+            "category": {
+              "id": 4,
+              "name": "CAPTURE-f1ddea73",
+              "description": null,
+              "created_at": "2026-12-25T08:57:22+00:00"
+            },
+            "created_at": "2026-12-25T08:57:23+00:00"
+          }
+        }
+      ],
+      "created_at": "2026-12-25T08:57:28+00:00"
+    },
+    "message": "Order created successfully"
+  },
+  "captured_at": "2026-12-25T08:57:28.057190+00:00"
+}
